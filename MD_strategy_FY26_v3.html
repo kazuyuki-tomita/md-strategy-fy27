@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1200">
+<title>MDビジネス戦略ボード｜FY26</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+body{
+  font-family:'Noto Sans CJK JP','Hiragino Kaku Gothic ProN','Hiragino Sans','BIZ UDPGothic','Meiryo',sans-serif;
+  background:#DDDDD8;padding:28px 24px;font-size:10px;color:#1a1a1a;
+}
+.deck{max-width:1170px;margin:0 auto;}
+.slide{
+  width:1122px;height:794px;background:#fff;border-radius:6px;
+  padding:20px 26px 18px;margin-bottom:28px;
+  display:flex;flex-direction:column;overflow:hidden;
+  box-shadow:0 3px 16px rgba(0,0,0,.12);position:relative;
+}
+/* ── Header ── */
+.meta{font-size:7px;color:#bbb;letter-spacing:.05em;margin-bottom:2px;flex-shrink:0;}
+.ptitle{font-size:18px;font-weight:700;color:#111;line-height:1.15;margin-bottom:2px;}
+.psub{font-size:9px;color:#888;line-height:1.4;margin-bottom:6px;}
+.page-num{position:absolute;bottom:14px;right:22px;font-size:9px;color:#ccc;font-weight:500;}
+/* ── Layout primitives ── */
+.body{flex:1;display:flex;flex-direction:column;min-height:0;overflow:hidden;}
+.fcol{display:flex;flex-direction:column;min-height:0;overflow:hidden;}
+.f1{flex:1;min-height:0;overflow:hidden;}
+.f2{flex:2;min-height:0;overflow:hidden;}
+.f3{flex:3;min-height:0;overflow:hidden;}
+.s0{flex-shrink:0;}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:7px;align-items:stretch;}
+.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:7px;align-items:stretch;}
+.g4{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:7px;align-items:stretch;}
+.g32{display:grid;grid-template-columns:3fr 2fr;gap:8px;align-items:stretch;}
+.g23{display:grid;grid-template-columns:2fr 3fr;gap:9px;align-items:stretch;}
+/* ── Palette ── */
+.bg-p{background:#EEEDFE}.bg-t{background:#E1F5EE}.bg-c{background:#FAECE7}
+.bg-b{background:#E6F1FB}.bg-g{background:#F3F2EC}.bg-a{background:#FAEEDA}.bg-gr{background:#EAF3DE}
+.cp{color:#3C3489}.ct{color:#085041}.cc{color:#712B13}.cb{color:#0C447C}
+.mp{color:#534AB7}.mt{color:#0F6E56}.mc{color:#993C1D}.mb{color:#185FA5}
+/* ── Typography ── */
+.sec{font-size:7.5px;font-weight:700;color:#bbb;letter-spacing:.08em;text-transform:uppercase;margin-bottom:5px;flex-shrink:0;}
+.sl{font-size:7.5px;font-weight:700;color:#bbb;margin:6px 0 3px;letter-spacing:.04em;}
+.li{font-size:10px;color:#333;line-height:1.5;padding-left:10px;margin-bottom:2px;position:relative;}
+.li::before{content:"–";position:absolute;left:0;color:#ccc;}
+.li b{color:#111;}
+/* ── Cards ── */
+.card{border-radius:5px;border:.5px solid #ddd;overflow:hidden;display:flex;flex-direction:column;}
+.card-h{padding:8px 11px 7px;flex-shrink:0;}
+.cn{font-size:7.5px;font-weight:700;letter-spacing:.06em;margin-bottom:2px;}
+.ct2{font-size:12px;font-weight:700;line-height:1.2;}
+.cs{font-size:8px;margin-top:1px;}
+.card-b{flex:1;padding:9px 11px 10px;background:#fff;display:flex;flex-direction:column;min-height:0;overflow:hidden;}
+/* ── Info boxes ── */
+.ib{background:#F3F2EC;border-radius:4px;padding:8px 11px;border-left:2px solid #ddd;display:flex;flex-direction:column;}
+.ib.p{border-left-color:#534AB7}.ib.t{border-left-color:#0F6E56}
+.ib.c{border-left-color:#993C1D}.ib.b{border-left-color:#185FA5}
+.ib-t{font-size:10px;font-weight:700;color:#111;margin-bottom:3px;}
+.ib-b{font-size:9.5px;color:#444;line-height:1.5;}
+/* ── NS / Change boxes ── */
+.ns{background:#F3F2EC;border-radius:5px;padding:10px 14px;border-left:3px solid #534AB7;flex-shrink:0;}
+.ns-l{font-size:7.5px;font-weight:700;color:#888;letter-spacing:.06em;margin-bottom:3px;}
+.ns-t{font-size:11px;font-weight:700;color:#111;line-height:1.5;}
+.chg{border-radius:4px;padding:9px 12px;border-left:3px solid #ccc;display:flex;flex-direction:column;justify-content:center;}
+/* ── Divider ── */
+.div{flex-shrink:0;border:none;border-top:.5px solid #e8e8e5;margin:6px 0;}
+/* ── Why note ── */
+.why{font-size:9px;color:#666;line-height:1.45;padding:5px 8px;background:#f7f7f4;border-left:2px solid #C5C0F0;margin-bottom:6px;flex-shrink:0;}
+/* ── Badge ── */
+.bdg{font-size:8px;font-weight:700;padding:2px 7px;border-radius:3px;display:inline-block;margin-bottom:4px;}
+/* ── Funnel lane ── */
+.fl{border-radius:5px;border:.5px solid #ddd;overflow:hidden;display:flex;flex-direction:column;}
+.fl-h{padding:7px 11px 6px;flex-shrink:0;}
+.fl-t{font-size:11px;font-weight:700;line-height:1.2;}
+.fl-s{font-size:8.5px;margin-top:1px;}
+.fl-b{padding:8px 11px 10px;background:#fff;flex:1;display:flex;flex-direction:column;}
+/* ── Chain (P5) ── */
+.chain-wrap{flex:1;min-height:0;overflow:hidden;display:flex;flex-direction:column;gap:5px;}
+.crow{flex:1;min-height:0;display:flex;align-items:center;gap:9px;background:#f8f8f5;border-radius:5px;padding:8px 10px;}
+.crow-cause{flex-shrink:0;width:136px;text-align:center;padding:6px 8px;border-radius:4px;font-size:9px;font-weight:700;align-self:center;}
+.crow-arr{flex-shrink:0;font-size:16px;color:#ccc;align-self:center;}
+.crow-eff{flex:1;font-size:9.5px;color:#333;line-height:1.55;}
+.crow-kpis{flex-shrink:0;display:flex;flex-direction:column;gap:3px;}
+.kbdg{font-size:8px;font-weight:700;padding:2px 7px;border-radius:3px;white-space:nowrap;}
+/* ── Quant table (P5) ── */
+.qt{width:100%;border-collapse:collapse;font-size:9.5px;}
+.qt th{background:#F3F2EC;padding:7px 9px;font-size:8.5px;font-weight:700;color:#555;border-bottom:1px solid #ddd;text-align:left;}
+.qt th:not(:first-child){text-align:center;}
+.qt td{padding:7px 9px;border-bottom:.5px solid #eee;vertical-align:top;color:#444;line-height:1.5;}
+.qt td:not(:first-child){text-align:center;}
+.qt tr:last-child td{border-bottom:none;}
+.qbdg{font-size:8px;font-weight:700;padding:2px 7px;border-radius:3px;display:inline-block;}
+/* ── KPI Matrix dots ── */
+.dh{display:inline-block;width:9px;height:9px;border-radius:50%;background:#534AB7;}
+.dm{display:inline-block;width:9px;height:9px;border-radius:50%;background:#C8C6BE;}
+.dn{display:inline-block;width:9px;height:9px;border-radius:50%;border:1px solid #ddd;}
+.km{width:100%;border-collapse:collapse;font-size:9.5px;}
+.km th{background:#F3F2EC;padding:6px 8px;font-size:8.5px;font-weight:700;color:#555;border-bottom:1px solid #ddd;text-align:center;}
+.km th:first-child{text-align:left;}
+.km td{padding:5px 8px;border-bottom:.5px solid #eee;text-align:center;color:#444;vertical-align:middle;}
+.km td:first-child{text-align:left;font-size:9.5px;}
+.km .cat td{background:#f8f8f5;font-size:8px;font-weight:700;color:#aaa;letter-spacing:.04em;}
+/* ── Roadmap ── */
+.rm{border-radius:5px;padding:10px 12px;display:flex;flex-direction:column;}
+/* ── Agenda ── */
+.ag{border-radius:4px;padding:8px 11px;}
+.ag-hdr{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:3px;}
+.ag-time{font-size:8px;font-weight:700;}
+.ag-dur{font-size:8px;color:#aaa;}
+.ag-title{font-size:11px;font-weight:700;margin-bottom:4px;}
+.ag-q{background:rgba(255,255,255,.7);border-radius:3px;padding:5px 8px;margin-top:5px;}
+.ag-ql{font-size:7.5px;font-weight:700;margin-bottom:2px;}
+@media print{
+  body{background:#fff;padding:0;}
+  .slide{box-shadow:none;border-radius:0;margin:0;page-break-after:always;}
+  .slide:last-child{page-break-after:avoid;}
+}
+</style>
+</head>
+<body>
+<div class="deck">
+
+<!-- ══ P1: 外部環境 ══ -->
+<div class="slide">
+<p class="meta">GOODPATCH — Market Design Division｜来期構想 FY26 9月期〜｜キックオフMTG用</p>
+<p class="ptitle">外部環境と今期の変化</p>
+<p class="psub">来期戦略の前提となる市場構造の変化と、今期MDが起こしてきた組織的変化を整理する</p>
+<div class="body">
+  <div class="g32 f1">
+    <div class="fcol">
+      <div class="sec">外部環境インサイト</div>
+      <div class="g2 f1">
+        <div class="fcol" style="background:#fff;border-radius:5px;border:.5px solid #e5e5e0;padding:11px 13px;">
+          <div class="bdg bg-a s0" style="color:#854F0B">市場構造</div>
+          <div class="f1 ib-b" style="font-size:10px;line-height:1.6">コンサル市場は2.3兆円規模に拡大する一方、倒産件数は過去最多。<b>差別化なき中間プレイヤーが最もリスクを抱える構造</b>に入っている。規模拡大と淘汰が同時進行している。</div>
+        </div>
+        <div class="fcol" style="background:#fff;border-radius:5px;border:.5px solid #e5e5e0;padding:11px 13px;">
+          <div class="bdg bg-p cp s0">特化型の台頭</div>
+          <div class="f1 ib-b" style="font-size:10px;line-height:1.6">クライアントはニッチな専門家を求めており、<b>ジェネラリストモデルは急速に衰退</b>している。金融・IT特化ファームの相次ぐIPOが象徴的。</div>
+        </div>
+        <div class="fcol" style="background:#fff;border-radius:5px;border:.5px solid #e5e5e0;padding:11px 13px;">
+          <div class="bdg bg-t ct s0">AI競争の本質</div>
+          <div class="f1 ib-b" style="font-size:10px;line-height:1.6">「AIを使っている」だけでは差別化にならない段階に入り、<b>AIを活用したサービスメニュー自体の変革</b>が求められている。</div>
+        </div>
+        <div class="fcol" style="background:#fff;border-radius:5px;border:.5px solid #e5e5e0;padding:11px 13px;">
+          <div class="bdg bg-b cb s0">B2B購買行動</div>
+          <div class="f1 ib-b" style="font-size:10px;line-height:1.6">B2Bバイヤーの<b>94%がベンダー選定前にリサーチを完了</b>（2025統計）。「指名想起」を取れなければ商談テーブルにすら上がれない。</div>
+        </div>
+      </div>
+    </div>
+    <div class="fcol" style="gap:6px">
+      <div class="sec s0">今期MDの構造変化（来期戦略の起点）</div>
+      <div class="chg f1" style="background:#f8f8f5;border-color:#ccc">
+        <div style="font-size:7.5px;font-weight:700;color:#999;margin-bottom:5px;letter-spacing:.05em">PAST — 昨年度まで</div>
+        <div class="li" style="color:#777">マーケティング起点のインバウンドリードに依存した商談・受注構造</div>
+        <div class="li" style="color:#777">獲得商談をISが処理するワンソース体制。インバウンド量に業績が連動</div>
+      </div>
+      <div class="chg f1" style="background:#EEEDFE;border-color:#534AB7">
+        <div style="font-size:7.5px;font-weight:700;color:#534AB7;margin-bottom:5px;letter-spacing:.05em">TODAY — 今期より</div>
+        <div class="li" style="color:#3C3489">アカウントセールス組織を発足。ABM・既存クライアントのアップセル実績が出始めている</div>
+        <div class="li" style="color:#3C3489">ISがマーケ依存せず能動的に商談を生み出すInside Source戦略を展開中</div>
+        <div class="li" style="color:#3C3489">6つの注力インダストリーでプレ運用を開始（下期より）</div>
+      </div>
+      <div class="chg f1" style="background:#E6F1FB;border-color:#185FA5">
+        <div style="font-size:7.5px;font-weight:700;color:#185FA5;margin-bottom:5px;letter-spacing:.05em">NEXT — 来期でやること</div>
+        <div class="li" style="color:#0C447C">3チャネル体制（マーケ／IS／アカウント）の本格拡張・強化</div>
+        <div class="li" style="color:#0C447C">インバウンド偏重からマルチソース商談生産体制への移行</div>
+        <div class="li" style="color:#0C447C">GTMエンジン・Sales AIの内製化でAI駆動デザインパートナーへ</div>
+      </div>
+    </div>
+  </div>
+  <div class="div"></div>
+  <div class="ns">
+    <div class="ns-l">北極星</div>
+    <div class="ns-t">インダストリーに深く刺さるAI駆動のデザインパートナーとして、マルチソース商談体制を確立し、有効商談・受注率・LTVを同時に高める</div>
+  </div>
+</div>
+<div class="page-num">1 / 8</div>
+</div>
+
+<!-- ══ P2: 全体像 ══ -->
+<div class="slide">
+<p class="meta">来期戦略全体像</p>
+<p class="ptitle">来期戦略の全体像 — 方向性・4つの柱・KPIとの連動</p>
+<p class="psub">4つの柱がインダストリー戦略を軸に連動し、重点KPI 3指標を同時に引き上げる構造</p>
+<div class="body">
+  <div class="fcol f3">
+    <div class="sec">4 PILLARS</div>
+    <div class="g4 f1">
+      <div class="card"><div class="card-h bg-p"><div class="cn mp">PILLAR 01</div><div class="ct2 cp">組織戦略</div></div>
+      <div class="card-b" style="justify-content:space-between">
+        <div><div class="sl">フォーメーション</div><div class="li">インダストリー別 Pod制（詳細→P.3）</div><div class="li">セールス＋デリバリー＋マーケ横断</div></div>
+        <div><div class="sl">Sales Ops 発足</div><div class="li">提案支援 / テックスタック / イネーブルメント</div></div>
+        <div><div class="sl">採用像（3タイプ）</div><div class="li">インダストリー知見・AI自律稼働・Bizdev</div></div>
+      </div></div>
+      <div class="card"><div class="card-h bg-t"><div class="cn mt">PILLAR 02</div><div class="ct2 ct">ビジネス戦略</div></div>
+      <div class="card-b" style="justify-content:space-between">
+        <div><div class="sl">インダストリーカット戦略</div><div class="li">6インダストリーの本格始動・実績化</div><div class="li">業界課題とデザイン価値の言語化・型化</div></div>
+        <div><div class="sl">アライアンス</div><div class="li">戦略パートナー2〜3社に絞り込み深耕</div></div>
+        <div><div class="sl">新ビジネスモデル試験</div><div class="li">年帯・常駐プランの設計と試験導入</div></div>
+      </div></div>
+      <div class="card"><div class="card-h bg-c"><div class="cn mc">PILLAR 03</div><div class="ct2 cc">マーケティング戦略</div></div>
+      <div class="card-b" style="justify-content:space-between">
+        <div><div class="sl">マルチソース体制（詳細→P.6）</div><div class="li">3チャネル体制の本格稼働</div><div class="li">お問い合わせ数の最大化（重点CV）</div></div>
+        <div><div class="sl">インバウンド偏重の脱却</div><div class="li">IS Inside Source・アカウント強化</div></div>
+        <div><div class="sl">市場再定義・ブランド確立</div><div class="li">AI駆動デザインパートナーへの進化</div></div>
+      </div></div>
+      <div class="card"><div class="card-h bg-b"><div class="cn mb">PILLAR 04</div><div class="ct2 cb">AIドリブン</div></div>
+      <div class="card-b" style="justify-content:space-between">
+        <div><div class="sl">GTMエンジン（詳細→P.7）</div><div class="li">GTM戦略を常時回し続ける自律型インフラ</div><div class="li">市場リサーチ・ICP・VP最適化</div></div>
+        <div><div class="sl">Sales AIエージェント（詳細→P.7）</div><div class="li">勝ち・負けパターンの学習・蓄積</div><div class="li">提案レビュー・受注スコアリング</div></div>
+        <div><div class="sl">業務Skill化・フルスタック化</div><div class="li">各機能のエージェント化・人材転換</div></div>
+      </div></div>
+    </div>
+  </div>
+  <div class="div"></div>
+  <div class="fcol f2">
+    <div class="sec">重点KPI 3指標との連動</div>
+    <div class="g3 f1">
+      <div class="fcol" style="background:#FAEEDA;border-radius:5px;padding:11px 13px"><div style="font-size:11px;font-weight:700;color:#854F0B;margin-bottom:5px">KPI① 有効商談</div><div class="ib-b f1" style="color:#633806;font-size:10px">提案・見積もり提示まで進展する商談。主起因：Ops提案支援・インダストリー業界解像度・GTMエンジンのICP精度向上・IS Inside Source拡大</div></div>
+      <div class="fcol" style="background:#E6F1FB;border-radius:5px;padding:11px 13px"><div style="font-size:11px;font-weight:700;color:#185FA5;margin-bottom:5px">KPI② 受注率</div><div class="ib-b f1" style="color:#0C447C;font-size:10px">有効商談から受注に至る転換率。主起因：Opsイネーブルメント（型化）・Sales AIエージェント（勝ちパターン学習）・提案支援の品質向上</div></div>
+      <div class="fcol" style="background:#EAF3DE;border-radius:5px;padding:11px 13px"><div style="font-size:11px;font-weight:700;color:#3B6D11;margin-bottom:5px">KPI③ プロジェクト単価 / LTV</div><div class="ib-b f1" style="color:#27500A;font-size:10px">初手より拡張設計で長く深い関係を構築。主起因：アカウントセールスの既存深耕・年帯/常駐プラン・アライアンス経由大型案件</div></div>
+    </div>
+  </div>
+  <div class="div"></div>
+  <div class="fcol f2">
+    <div class="sec">構造的論点</div>
+    <div class="g3 f1">
+      <div class="fcol" style="background:#F3F2EC;border-radius:5px;padding:11px 13px"><div style="font-size:10px;font-weight:700;color:#534AB7;margin-bottom:5px">論点1｜4柱は連動が鍵</div><div class="ib-b f1" style="font-size:10px">インダストリー特化を軸に全柱が連動。「業界に入る → 指名想起 → アライアンス入口拡大 → AI提案品質向上 → 年帯LTV拡大」という一本の流れで経営アジェンダ化する。</div></div>
+      <div class="fcol" style="background:#F3F2EC;border-radius:5px;padding:11px 13px"><div style="font-size:10px;font-weight:700;color:#534AB7;margin-bottom:5px">論点2｜3チャネル体制の確立</div><div class="ib-b f1" style="font-size:10px">マーケ依存を下げIS Inside Source・アカウントセールスの3チャネル体制を本格稼働。各チャネルが担うKPIを明確に設計することが安定成長の基盤になる。</div></div>
+      <div class="fcol" style="background:#F3F2EC;border-radius:5px;padding:11px 13px"><div style="font-size:10px;font-weight:700;color:#534AB7;margin-bottom:5px">論点3｜AIを事業基盤として内製化</div><div class="ib-b f1" style="font-size:10px">GTMエンジン・Sales AIの2システムをMD自身が内製することで「AI駆動デザインパートナー」ポジションの根拠になる。効率化ツールではなく競争優位の源泉として設計する。</div></div>
+    </div>
+  </div>
+</div>
+<div class="page-num">2 / 8</div>
+</div>
+
+<!-- ══ P3: 組織戦略 ══ -->
+<div class="slide">
+<p class="meta">PILLAR 01 — 組織戦略</p>
+<p class="ptitle">組織戦略</p>
+<p class="psub">インダストリー別混合チーム体制・Sales Ops 3機能・来期採用像を一体設計する</p>
+<div class="body">
+  <div style="background:#EEEDFE;border-radius:5px;padding:8px 13px;border-left:3px solid #534AB7;margin-bottom:7px;flex-shrink:0">
+    <div class="ib-b" style="color:#3C3489;font-size:10px">無形商材ゆえ「価値が見えない」ため属人的な営業では再現性が出ない。Opsが「型を作る」「データを見える化する」「人を育てる」3機能を担い、インダストリー別Pod組織と組み合わせることで3チャネル全体の営業力を底上げする。</div>
+  </div>
+  <div class="g3 s0" style="margin-bottom:7px">
+    <div class="card"><div class="card-h bg-p"><div class="cn mp">FUNCTION 1</div><div class="ct2 cp">提案支援</div><div class="cs mp">Proposal Enablement</div></div>
+    <div class="card-b"><div class="why">価値が「見えない」ため合意形成コストが高く商談がフェードアウトしやすい。価格交渉が主戦場になりがち。</div>
+    <div class="li">ROI試算フレームと価値証明テンプレートの整備</div><div class="li">過去実績・定量成果のケーススタディバンク</div><div class="li">フェーズ別提案ガイドライン（初回〜最終）</div><div class="li">提案スコアリングによる有望度の事前見極め</div>
+    <div style="margin-top:7px;font-size:8.5px;color:#999">▶ 有効商談 ◎ ／ 受注率 ◎ ／ 単価 ○</div></div></div>
+    <div class="card"><div class="card-h bg-p"><div class="cn mp">FUNCTION 2</div><div class="ct2 cp">テックスタック管掌</div><div class="cs mp">Tech &amp; Data Infrastructure</div></div>
+    <div class="card-b"><div class="why">CRMの精度・ツール間連携・可視化なしに3チャネルの営業行動は変わらない。GTMエンジン・Sales AIとの連携の神経系。</div>
+    <div class="li">Salesforce CRM設計・データ品質管理</div><div class="li">KPIダッシュボード構築（3指標＋3チャネル別）</div><div class="li">SFDC ↔ Notion ↔ AIエージェント連携</div><div class="li">レポート自動化による週次・月次分析省力化</div>
+    <div style="margin-top:7px;font-size:8.5px;color:#999">▶ 3指標すべてに中程度（全体底上げ）</div></div></div>
+    <div class="card"><div class="card-h bg-p"><div class="cn mp">FUNCTION 3</div><div class="ct2 cp">イネーブルメント</div><div class="cs mp">Coaching &amp; Teaching</div></div>
+    <div class="card-b"><div class="why">型のない組織では属人化が進む。アカウントセールス・IS拡大時に育成基盤が必須になる。</div>
+    <div class="li">オンボーディングプログラム設計・運用（Sales AI連動）</div><div class="li">商談ロールプレイ・フィードバック定例（月次）</div><div class="li">勝ち筋・負けパターンの月次レビュー会</div><div class="li">インダストリー知識共有の仕組み化</div>
+    <div style="margin-top:7px;font-size:8.5px;color:#999">▶ 受注率 ◎ ／ 有効商談 ○</div></div></div>
+  </div>
+  <div class="div"></div>
+  <div class="g2 f1">
+    <div class="fcol">
+      <div class="sec">インダストリー別混合チーム体制（Pod制）</div>
+      <div style="background:#EEEDFE;border-radius:5px;padding:10px 12px;margin-bottom:7px;flex-shrink:0">
+        <div style="font-size:10px;font-weight:700;color:#3C3489;margin-bottom:5px">なぜPod制か</div>
+        <div class="li" style="color:#534AB7">汎用型組織はインダストリー知識が蓄積しにくく提案の型化が進まない</div>
+        <div class="li" style="color:#534AB7">Pod（セールス＋デリバリー＋マーケの横断小チーム）が縦に深い専門性を生む</div>
+      </div>
+      <div class="g2 f1" style="gap:6px">
+        <div style="background:#F3F2EC;border-radius:4px;padding:9px 11px"><div style="font-size:9.5px;font-weight:700;color:#444;margin-bottom:5px">Pod構成</div><div class="li">IS ＋ アカウントセールス</div><div class="li">デリバリー（デザイナー）</div><div class="li">マーケ ＋ Ops（横断）</div></div>
+        <div style="background:#F3F2EC;border-radius:4px;padding:9px 11px"><div style="font-size:9.5px;font-weight:700;color:#444;margin-bottom:5px">来期ロードマップ</div><div class="li">Q1：パイロットPod設計</div><div class="li">Q2〜Q3：検証・本格移行</div><div class="li">Q4：2nd領域へ展開</div></div>
+      </div>
+    </div>
+    <div class="fcol">
+      <div class="sec">採用像（3タイプ）</div>
+      <div class="fcol f1" style="gap:6px">
+        <div class="f1" style="background:#F3F2EC;border-radius:5px;padding:10px 12px"><div style="font-size:10px;font-weight:700;color:#534AB7;margin-bottom:4px">タイプA｜インダストリー知見人材</div><div class="li">事業会社出身、特定業界の課題・ネットワーク保有</div><div class="li">業界コネクション活用で上流提案が可能</div></div>
+        <div class="f1" style="background:#F3F2EC;border-radius:5px;padding:10px 12px"><div style="font-size:10px;font-weight:700;color:#534AB7;margin-bottom:4px">タイプB｜AIリテラシー高い自律稼働人材</div><div class="li">AIエージェントを使いこなし自律的に価値創出</div><div class="li">フルスタック型・マーケ/セールス/Ops兼務可</div></div>
+        <div class="f1" style="background:#F3F2EC;border-radius:5px;padding:10px 12px"><div style="font-size:10px;font-weight:700;color:#534AB7;margin-bottom:4px">タイプC｜アライアンス専任 Bizdev人材</div><div class="li">パートナー開拓・共同提案フローの設計・運用</div><div class="li">外部ネットワーク強く、案件創出経路を広げる</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="page-num">3 / 8</div>
+</div>
+
+<!-- ══ P4: ビジネス戦略 ══ -->
+<div class="slide">
+<p class="meta">PILLAR 02 — ビジネス戦略</p>
+<p class="ptitle">ビジネス戦略</p>
+<p class="psub">インダストリーカット戦略の本格始動・アライアンス投資・新ビジネスモデル試験の3本柱</p>
+<div class="body">
+  <div class="g3 f1">
+    <!-- ① インダストリーカット戦略 -->
+    <div class="fcol">
+      <div style="background:#085041;border-radius:6px 6px 0 0;padding:12px 14px;flex-shrink:0">
+        <div style="font-size:8px;font-weight:700;color:#5DCAA5;letter-spacing:.08em;margin-bottom:4px">STRATEGY 01</div>
+        <div style="font-size:14px;font-weight:700;color:#fff;line-height:1.25;margin-bottom:2px">インダストリーカット戦略</div>
+        <div style="font-size:9px;color:#A8DDD1">6インダストリーの本格始動と実績化</div>
+      </div>
+      <div class="fcol f1" style="background:#F2FAF8;border-radius:0 0 6px 6px;border:.5px solid #B8DDD7;border-top:none;padding:11px 12px;gap:6px">
+        <div style="background:#E1F5EE;border-radius:4px;padding:8px 11px;border-left:3px solid #0F6E56;flex-shrink:0">
+          <div style="font-size:9px;font-weight:700;color:#085041;margin-bottom:3px">今期下期よりプレ運用開始 — 6インダストリー</div>
+          <div class="li" style="color:#0F6E56">数週間のため定量シグナルは未取得。来期は本格始動し「最初の実績」を作ることが最優先。</div>
+        </div>
+        <div style="flex-shrink:0">
+          <div style="font-size:8px;font-weight:700;color:#0F6E56;margin-bottom:4px;letter-spacing:.04em">本格始動に向けた施策</div>
+          <div class="li">6インダストリーの優先順位確定と宣言</div>
+          <div class="li">業界特有の課題とデザイン価値の接続を言語化</div>
+          <div class="li">解決策の型化・ユースケース集整備</div>
+          <div class="li">業界カンファ・協会との接点構築</div>
+        </div>
+        <div style="font-size:8px;font-weight:700;color:#999;margin-bottom:2px;flex-shrink:0;letter-spacing:.04em">定量インパクト仮説（→詳細は次ページ）</div>
+        <div class="fcol f1" style="gap:5px">
+          <div class="f1" style="background:#fff;border-radius:4px;border:.5px solid #B8DDD7;padding:8px 11px">
+            <div style="font-size:9px;font-weight:700;color:#0F6E56;margin-bottom:3px">有効商談転換率　+30〜40%</div>
+            <div class="li">MQL→SQL 平均13〜15% → 17〜21%目標</div>
+            <div class="li">ICP精度向上・業界解像度が主ドライバー</div>
+          </div>
+          <div class="f1" style="background:#fff;border-radius:4px;border:.5px solid #B8DDD7;padding:8px 11px">
+            <div style="font-size:9px;font-weight:700;color:#185FA5;margin-bottom:3px">受注率　+20〜30%</div>
+            <div class="li">B2B平均21〜25% → 25〜33%目標</div>
+            <div class="li">営業プロセス型化で+27%（Forecastio）</div>
+          </div>
+          <div class="f1" style="background:#fff;border-radius:4px;border:.5px solid #B8DDD7;padding:8px 11px">
+            <div style="font-size:9px;font-weight:700;color:#3B6D11;margin-bottom:3px">LTV　+1.5〜2x</div>
+            <div class="li">年帯・リテイナー移行が主ドライバー</div>
+            <div class="li">業界知見がスイッチングコストを自然に高める</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- ② アライアンス -->
+    <div class="fcol">
+      <div style="background:#3C3489;border-radius:6px 6px 0 0;padding:12px 14px;flex-shrink:0">
+        <div style="font-size:8px;font-weight:700;color:#AFA9EC;letter-spacing:.08em;margin-bottom:4px">STRATEGY 02</div>
+        <div style="font-size:14px;font-weight:700;color:#fff;line-height:1.25;margin-bottom:2px">アライアンスへの投資</div>
+        <div style="font-size:9px;color:#C5C0F5">パートナー2〜3社への集中深耕</div>
+      </div>
+      <div class="fcol f1" style="background:#F5F4FE;border-radius:0 0 6px 6px;border:.5px solid #C5C0F5;border-top:none;padding:11px 12px;gap:6px">
+        <div style="background:#EEEDFE;border-radius:4px;padding:8px 11px;border-left:3px solid #534AB7;flex-shrink:0">
+          <div class="li" style="color:#3C3489">単独では入れないインダストリーの上流・大型案件へのアクセスを獲得する。人材・リソースの相互補完モデルでMDの小チームサイズを戦略的に補う。</div>
+        </div>
+        <div style="flex-shrink:0">
+          <div style="font-size:8px;font-weight:700;color:#534AB7;margin-bottom:4px;letter-spacing:.04em">パートナー選定軸</div>
+          <div class="li"><b>スキル補完型</b>：MDにないテクノロジー・業界専門性を持つ</div>
+          <div class="li"><b>チャネル補完型</b>：MDが入れていない顧客層へのルートを持つ</div>
+          <div class="li">2〜3社に絞り込み、広く浅くではなく深耕する</div>
+        </div>
+        <div style="flex-shrink:0">
+          <div style="font-size:8px;font-weight:700;color:#534AB7;margin-bottom:4px;letter-spacing:.04em">来期の施策</div>
+          <div class="li">Q2：アライアンス先の選定・契約締結</div>
+          <div class="li">共同提案・共同受注フローの設計と確立</div>
+          <div class="li">パートナー経由案件のKPI管理（単価・LTV追跡）</div>
+        </div>
+        <div class="f1" style="background:#fff;border-radius:4px;border:.5px solid #C5C0F5;padding:9px 11px;display:flex;flex-direction:column;justify-content:center">
+          <div style="font-size:9px;font-weight:700;color:#534AB7;margin-bottom:4px">KPI起因</div>
+          <div class="li" style="color:#3C3489">マーケ×セールス連携で単独より<b>65%高いパイプライン転換</b>（Gain.io）。アライアンス経由は単価・LTVへの起因が最も強い。</div>
+        </div>
+      </div>
+    </div>
+    <!-- ③ 新ビジネスモデル試験 -->
+    <div class="fcol">
+      <div style="background:#854F0B;border-radius:6px 6px 0 0;padding:12px 14px;flex-shrink:0">
+        <div style="font-size:8px;font-weight:700;color:#F5C87A;letter-spacing:.08em;margin-bottom:4px">STRATEGY 03</div>
+        <div style="font-size:14px;font-weight:700;color:#fff;line-height:1.25;margin-bottom:2px">新ビジネスモデル試験</div>
+        <div style="font-size:9px;color:#F5D9A8">スモールスタート → LTV最大化</div>
+      </div>
+      <div class="fcol f1" style="background:#FDFAF3;border-radius:0 0 6px 6px;border:.5px solid #E5C97A;border-top:none;padding:11px 12px;gap:6px">
+        <div style="background:#FAEEDA;border-radius:4px;padding:8px 11px;border-left:3px solid #CC8A00;flex-shrink:0">
+          <div class="li" style="color:#633806"><b>スモールスタートで長く・広く拡張しLTVを最大化</b>する方向への転換。人月単発から継続型モデルへ試験的に移行する。</div>
+        </div>
+        <div style="flex-shrink:0">
+          <div style="font-size:8px;font-weight:700;color:#854F0B;margin-bottom:4px;letter-spacing:.04em">検討するプランタイプ</div>
+          <div class="li"><b>年帯プラン</b>：年間契約で継続支援を提供。継続率向上・単価安定化</div>
+          <div class="li"><b>常駐プラン</b>：クライアントチームへの組み込み型。LTV最大化</div>
+          <div class="li"><b>成果報酬型</b>：特定案件での部分導入（試験的）</div>
+        </div>
+        <div style="flex-shrink:0">
+          <div style="font-size:8px;font-weight:700;color:#854F0B;margin-bottom:4px;letter-spacing:.04em">試験導入のアプローチ</div>
+          <div class="li">Q2：1〜2社の既存クライアントで年帯プランを試験</div>
+          <div class="li">「スモールスタート成功 → 拡張」パターンを型化</div>
+          <div class="li">失敗基準と撤退条件を先に定義してから開始</div>
+        </div>
+        <div class="f1" style="background:#fff;border-radius:4px;border:.5px solid #E5C97A;padding:9px 11px;display:flex;flex-direction:column;justify-content:center">
+          <div style="font-size:9px;font-weight:700;color:#854F0B;margin-bottom:4px">LTV設計の考え方</div>
+          <div class="li">受注金額より「そのクライアントと何年関係が続くか」で案件を評価する</div>
+          <div class="li">インダストリー知見の深化が自然なスイッチングコストを生む</div>
+          <div class="li">アカウントセールスによる定期タッチ・QBRの設計が前提条件</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="page-num">4 / 8</div>
+</div>
+<!-- ══ P5: 蓋然性チェーン（NEW） ══ -->
+<div class="slide">
+<p class="meta">PILLAR 02 深掘り — インダストリー戦略 蓋然性チェーン ＋ 定量インパクト仮説</p>
+<p class="ptitle">インダストリー戦略 — 蓋然性チェーンと定量仮説</p>
+<p class="psub">プレ運用開始から数週間のため社内データ未取得。外部研究データに基づく（仮説ベースの）定量インパクトを整理</p>
+<div class="body">
+  <div class="fcol" style="flex:5;min-height:0;overflow:hidden">
+    <div class="sec">蓋然性チェーン — インダストリー特化がKPIを動かすメカニズム</div>
+    <div class="chain-wrap">
+      <div class="crow f1">
+        <div class="crow-cause bg-t mt">業界解像度の向上</div>
+        <div class="crow-arr">→</div>
+        <div class="crow-eff">業界固有課題への深い理解が提案の質を高め、初回MTGが「自分たちのことを分かっている」感で受注候補に格上げ。<br>根拠：B2Bバイヤーの86%が「自社目標を理解するベンダーから購入する可能性が高い」（HubSpot）</div>
+        <div class="crow-kpis"><span class="kbdg bg-a" style="color:#854F0B">有効商談 ◎</span><span class="kbdg bg-b cb">受注率 ○</span></div>
+      </div>
+      <div class="crow f1">
+        <div class="crow-cause bg-c mc">特化コンテンツ→指名想起</div>
+        <div class="crow-arr">→</div>
+        <div class="crow-eff">「○○業界のデザインパートナー」として指名想起される。インバウンドリードの質が向上し、商談前から温度感の高い見込み客が増える。<br>根拠：B2Bバイヤーの94%がベンダー選定前にリサーチを完了（2025 B2B統計）</div>
+        <div class="crow-kpis"><span class="kbdg bg-a" style="color:#854F0B">有効商談 ◎</span></div>
+      </div>
+      <div class="crow f1">
+        <div class="crow-cause bg-p mp">解決策の型化・テンプレ化</div>
+        <div class="crow-arr">→</div>
+        <div class="crow-eff">業界共通課題への提案スピードと精度が上がる。提案フェーズの滞留が減少することで受注率が改善する。<br>根拠：定義された営業プロセスへの準拠で受注率+27%（Forecastio）／提案フェーズ21日超滞留で受注率70%低下</div>
+        <div class="crow-kpis"><span class="kbdg bg-b cb">受注率 ◎</span></div>
+      </div>
+      <div class="crow f1">
+        <div class="crow-cause bg-g" style="color:#444">スモールスタート→拡張</div>
+        <div class="crow-arr">→</div>
+        <div class="crow-eff">小さく始めた案件が追加フェーズ・横展開・同業他社紹介に発展。1案件のLTVが人月単純計算を大幅に上回る。<br>根拠：コンサル業界のリテイナー月額600万〜2,400万円が業界標準（Consulting Statistics 2025）</div>
+        <div class="crow-kpis"><span class="kbdg bg-gr" style="color:#3B6D11">単価・LTV ◎</span></div>
+      </div>
+      <div class="crow f1">
+        <div class="crow-cause bg-b mb">アライアンス×インダストリー</div>
+        <div class="crow-arr">→</div>
+        <div class="crow-eff">パートナー経由でインダストリー特化の上流・大型案件にアクセス。単独では入れなかったフェーズへの参入機会が生まれる。<br>根拠：マーケ×セールス連携で単独アウトバウンドより65%高いパイプライン転換インパクト（Gain.io）</div>
+        <div class="crow-kpis"><span class="kbdg bg-gr" style="color:#3B6D11">単価・LTV ◎</span><span class="kbdg bg-a" style="color:#854F0B">有効商談 ○</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="div"></div>
+  <div class="fcol" style="flex:4;min-height:0;overflow:hidden">
+    <div class="sec">定量インパクト仮説テーブル（外部研究データ基づく仮説値）</div>
+    <div style="flex:1;min-height:0;overflow:auto">
+      <table class="qt">
+        <thead><tr><th style="width:16%">KPI指標</th><th style="width:18%">B2B業界標準</th><th style="width:17%">仮説インパクト</th><th style="width:10%">期待改善幅</th><th>根拠となる外部データ・メカニズム</th></tr></thead>
+        <tbody>
+          <tr><td><b>有効商談転換率</b><br><span style="font-size:8.5px;color:#888">MQL→SQL</span></td><td style="font-size:9px">平均13〜15%<br>上位20〜25%</td><td style="font-size:9px">17〜21%を目指す</td><td><span class="qbdg bg-t ct">+30〜40%</span></td><td style="font-size:9px">Intent data/予測スコアリングでMQL→SQL転換率+30〜40%（Martal Group）。ICP精度向上による無駄な商談の排除が主ドライバー。</td></tr>
+          <tr><td><b>受注率</b><br><span style="font-size:8.5px;color:#888">Win Rate</span></td><td style="font-size:9px">B2B平均21〜25%<br>上位30%以上</td><td style="font-size:9px">25〜33%を目指す</td><td><span class="qbdg bg-t ct">+20〜30%</span></td><td style="font-size:9px">定義済み営業プロセス準拠で+27%（Forecastio）。バイヤー86%が「理解するベンダー選ぶ」。提案21日超滞留で70%低下を防ぐ提案速度向上。</td></tr>
+          <tr><td><b>プロジェクト単価</b><br><span style="font-size:8.5px;color:#888">初期契約</span></td><td style="font-size:9px">人月単発ベース</td><td style="font-size:9px">スモールスタート→拡張設計</td><td><span class="qbdg bg-g" style="color:#555">戦略設計</span></td><td style="font-size:9px">初手の単価拡大より、スモールスタート→年帯・リテイナーへの誘導で1案件LTVを1.5〜2xに。アカウントセールス経由の案件が単価向上の主ドライバー。</td></tr>
+          <tr><td><b>LTV</b><br><span style="font-size:8.5px;color:#888">契約継続率</span></td><td style="font-size:9px">単発人月<br>（再競合多い）</td><td style="font-size:9px">年帯・常駐型移行で継続率向上</td><td><span class="qbdg bg-t ct">+1.5〜2x</span></td><td style="font-size:9px">コンサルリテイナー月額600万〜2,400万円が業界標準。インダストリー知見の深化がスイッチングコストを自然に高め継続につながる。</td></tr>
+          <tr><td><b>営業生産性</b><br><span style="font-size:8.5px;color:#888">人あたり活動量</span></td><td style="font-size:9px">リード探索に就業時間の40%消費</td><td style="font-size:9px">AIエージェント化で探索コスト削減</td><td><span class="qbdg bg-b cb">AI化で+20〜30%</span></td><td style="font-size:9px">AI予測モデルで高インテントリードの特定速度+20〜30%向上（HubSpot 2025）。探索業務の自動化で商談・提案に集中できる時間を確保。</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+<div class="page-num">5 / 8</div>
+</div>
+
+<!-- ══ P7: マーケティング ══ -->
+<div class="slide">
+<p class="meta">PILLAR 03 — マーケティング戦略</p>
+<p class="ptitle">マーケティング戦略</p>
+<p class="psub">マルチソース商談生産体制の確立とインバウンド偏重からの脱却。3チャネルが有効商談を支える</p>
+<div class="body">
+  <div class="fcol" style="flex:5;min-height:0;overflow:hidden">
+    <div class="sec">マルチソース商談生産体制 — 受注ファネル全体像</div>
+    <div class="g3 f1">
+      <div class="fl"><div class="fl-h bg-c"><div class="fl-t cc">マーケティング（Inbound）</div><div class="fl-s mc">顕在リード最大化 ＋ ブランド認知</div></div>
+      <div class="fl-b"><div class="bdg bg-c cc s0">新規獲得</div><div class="li">広告・SEO・ウェビナー等の施策</div><div class="li"><b>お問い合わせ数の最大化（重点CVポイント）</b></div><div class="li">インダストリー特化コンテンツで指名想起</div><div class="bdg bg-c cc s0" style="margin-top:6px">既存獲得（ハウスリスト）</div><div class="li">メールマーケ・再エンゲージ施策</div><div class="li">過去接触リードの再想起・掘り起こし</div><div style="margin-top:8px;font-size:8.5px;font-weight:700;color:#993C1D;flex-shrink:0">主起因KPI：MAL/MQL数 ◎ ／ 有効商談 ○</div></div></div>
+      <div class="fl"><div class="fl-h bg-p"><div class="fl-t cp">インサイドセールス（IS起点）</div><div class="fl-s mp">マーケ依存しない能動的商談生産</div></div>
+      <div class="fl-b"><div class="bdg bg-p cp s0">Marketing Source</div><div class="li">MQLからの商談化（IS経由）</div><div class="bdg bg-p cp s0" style="margin-top:6px">Inside Source ★ 今期強化</div><div class="li">ABMによるアウトバウンドアプローチ</div><div class="li">失注商談のリサイクル・再アプローチ</div><div class="li">休眠リードの掘り起こし</div><div class="li">マーケリード不足時も自律的に商談創出</div><div style="margin-top:8px;font-size:8.5px;font-weight:700;color:#534AB7;flex-shrink:0">主起因KPI：有効商談 ◎ ／ 受注率 ◎</div></div></div>
+      <div class="fl"><div class="fl-h bg-t"><div class="fl-t ct">アカウントセールス（IS外）</div><div class="fl-s mt">既存深耕 ＋ 紹介獲得 ★ 今期発足</div></div>
+      <div class="fl-b"><div class="bdg bg-t ct s0">リファラル</div><div class="li">社内外からの紹介商談</div><div class="li">パートナー・アライアンス経由案件</div><div class="bdg bg-t ct s0" style="margin-top:6px">既存クライアント</div><div class="li">アップセル・クロスセルの機会創出</div><div class="li">既存PJ終了後の継続・拡張提案</div><div class="li">他部署・グループへの横展開</div><div style="margin-top:8px;font-size:8.5px;font-weight:700;color:#0F6E56;flex-shrink:0">主起因KPI：単価・LTV ◎ ／ 有効商談 ○</div></div></div>
+    </div>
+  </div>
+  <div style="background:#F3F2EC;border-radius:5px;padding:8px 11px;margin:6px 0;flex-shrink:0">
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:5px;margin-bottom:6px">
+      <div style="background:#fff;border-radius:3px;border:.5px solid #F0997B;padding:6px 9px"><div style="font-size:8.5px;font-weight:700;color:#993C1D;margin-bottom:2px">Marketing Source</div><div style="font-size:8.5px;color:#666">MQL→IS経由で商談化</div></div>
+      <div style="background:#fff;border-radius:3px;border:.5px solid #AFA9EC;padding:6px 9px"><div style="font-size:8.5px;font-weight:700;color:#534AB7;margin-bottom:2px">Inside Source</div><div style="font-size:8.5px;color:#666">ABM・Recycle・休眠</div></div>
+      <div style="background:#fff;border-radius:3px;border:.5px solid #5DCAA5;padding:6px 9px"><div style="font-size:8.5px;font-weight:700;color:#0F6E56;margin-bottom:2px">リファラル</div><div style="font-size:8.5px;color:#666">社内外・アライアンス</div></div>
+      <div style="background:#fff;border-radius:3px;border:.5px solid #5DCAA5;padding:6px 9px"><div style="font-size:8.5px;font-weight:700;color:#0F6E56;margin-bottom:2px">既存クライアント</div><div style="font-size:8.5px;color:#666">アップセル・拡張</div></div>
+    </div>
+    <div class="g2" style="gap:5px">
+      <div style="background:#EEEDFE;border-radius:3px;padding:6px 10px"><div style="font-size:10px;font-weight:700;color:#3C3489;margin-bottom:2px">有効商談 ← KPI①</div><div style="font-size:9.5px;color:#534AB7">提案・見積もり提示まで進展した商談。Ops提案支援・業界解像度・Sales AIが主起因。</div></div>
+      <div style="background:#E1F5EE;border-radius:3px;padding:6px 10px"><div style="font-size:10px;font-weight:700;color:#085041;margin-bottom:2px">受注 ← KPI②③</div><div style="font-size:9.5px;color:#0F6E56">スモールスタートで始め年帯・常駐へ誘導しLTV最大化。アカウントセールスが既存深耕。</div></div>
+    </div>
+  </div>
+  <div class="div"></div>
+  <div class="fcol" style="flex:3;min-height:0;overflow:hidden">
+    <div class="sec">インバウンド偏重からの脱却 — 戦略的位置づけ</div>
+    <div class="g3 f1">
+      <div class="ib p"><div class="ib-t">インバウンドの役割を再定義する</div><div class="li">顕在リードの最大化（お問い合わせ数）に集中</div><div class="li">ブランドパーセプション確立で「指名」を生む</div><div class="li">インダストリー特化コンテンツで質も向上</div><div class="li">インバウンドを「補完」として位置づけ直す</div></div>
+      <div class="ib c"><div class="ib-t">IS Inside Sourceの拡大</div><div class="li">ABMターゲットリスト精緻化（GTMエンジン連動）</div><div class="li">失注Recycle・休眠掘り起こしの仕組み化</div><div class="li">マーケリード不足時の商談生産バッファとして機能</div><div class="li">Inside Source商談は受注確度が高い傾向</div></div>
+      <div class="ib t"><div class="ib-t">ブランドとポジショニング</div><div class="li">「デザイン会社」→「AI駆動デザインパートナー」へ</div><div class="li">ブランドパーセプション調査の実施</div><div class="li">競合ポジショニングの見直しと差別化軸確立</div><div class="li">経営層向け媒体へのPR・寄稿強化</div></div>
+    </div>
+  </div>
+</div>
+<div class="page-num">6 / 8</div>
+</div>
+
+<!-- ══ P8: AIドリブン ══ -->
+<div class="slide">
+<p class="meta">PILLAR 04 — AIドリブン</p>
+<p class="ptitle">AIドリブン — GTMエンジン &amp; Sales AIエージェント</p>
+<p class="psub">MDのコアとなる2システム。ファネルの「前」と「後」をカバーし、有効商談と受注率を同時に引き上げる</p>
+<div class="body">
+  <div class="ns" style="border-left-color:#185FA5;margin-bottom:7px;flex-shrink:0">
+    <div class="ns-l">2システムの役割分担</div>
+    <div class="ns-t">GTMエンジンは「商談発生前」（誰に・何を・どう届けるか）を最適化。Sales AIは「商談発生後〜受注・オンボーディング」の精度を高める。前者が有効商談・マーケ活動への起因が強く、後者が受注率・イネーブルメントへの起因が強い。</div>
+  </div>
+  <div class="g2 f3" style="gap:10px">
+    <div class="card"><div class="card-h bg-b"><div class="cn mb">AI SYSTEM 1</div><div class="ct2 cb">GTMエンジン</div><div class="cs mb">GTM戦略を常時回し続ける自律型インフラ</div></div>
+    <div class="card-b"><div class="g3 f1" style="gap:6px">
+      <div class="fcol" style="background:#F3F2EC;border-radius:4px;padding:8px 10px"><div style="font-size:10px;font-weight:700;color:#0C447C;margin-bottom:5px">インテリジェンス層｜知る</div><div class="li f1">市場リサーチの継続的自動実行（競合・業界・顧客動向）</div><div class="li">ICP（理想顧客プロファイル）の継続的精緻化・スコアリング</div><div class="li">バリュープロポジションの仮説検証サイクル運用</div></div>
+      <div class="fcol" style="background:#F3F2EC;border-radius:4px;padding:8px 10px"><div style="font-size:10px;font-weight:700;color:#0C447C;margin-bottom:5px">モーション支援層｜動かす</div><div class="li">ターゲットアカウントリスト自動更新・優先度付け（IS連動）</div><div class="li">インダストリー別コンテンツ生成支援（マーケ連動）</div><div class="li">アウトバウンドシーケンスの設計・実行補助</div></div>
+      <div class="fcol" style="background:#F3F2EC;border-radius:4px;padding:8px 10px"><div style="font-size:10px;font-weight:700;color:#0C447C;margin-bottom:5px">可視化・統合層｜見える化</div><div class="li">GTM KPIダッシュボード（3チャネル別・SFDC/Notion連動）</div><div class="li">ツール間接続・データパイプライン統合（Ops Func.2連動）</div><div class="li">週次・月次GTMレビューの自動サマリー生成</div></div>
+    </div><div style="margin-top:8px;font-size:8.5px;color:#999;font-weight:700;flex-shrink:0">▶ 主起因KPI：有効商談 ◎ ／ MAL/MQL数 ◎ ／ 受注率 ○</div></div></div>
+    <div class="card"><div class="card-h bg-b"><div class="cn mb">AI SYSTEM 2</div><div class="ct2 cb">Sales AIエージェント</div><div class="cs mb">営業の勝ち筋を学習・増幅する自動化エージェント</div></div>
+    <div class="card-b"><div class="g3 f1" style="gap:6px">
+      <div class="fcol" style="background:#F3F2EC;border-radius:4px;padding:8px 10px"><div style="font-size:10px;font-weight:700;color:#0C447C;margin-bottom:5px">学習・蓄積層｜知識を貯める</div><div class="li">勝ち・負けパターンの構造化データ蓄積（3チャネル別）</div><div class="li">商談フェーズ別の成功・失敗要因の継続抽出</div><div class="li">インダストリー別案件特性の学習・知識ベース構築</div></div>
+      <div class="fcol" style="background:#F3F2EC;border-radius:4px;padding:8px 10px"><div style="font-size:10px;font-weight:700;color:#0C447C;margin-bottom:5px">実行支援層｜精度を上げる</div><div class="li">提案書の自動レビュー・品質強化提案（Ops連動）</div><div class="li">受注確度スコアリングと早期リスク検知・アラート</div><div class="li">議事録・ネクストアクション・メール案の自動生成</div></div>
+      <div class="fcol" style="background:#F3F2EC;border-radius:4px;padding:8px 10px"><div style="font-size:10px;font-weight:700;color:#0C447C;margin-bottom:5px">育成・標準化層｜組織を底上げ</div><div class="li">新規メンバーのオンボーディング支援（事例・ナレッジ）</div><div class="li">営業スキルのボトルネック検知と改善提案（Opsイネーブルと連動）</div><div class="li">提案精度の個人差を縮小 → 3チャネル全体の受注率底上げ</div></div>
+    </div><div style="margin-top:8px;font-size:8.5px;color:#999;font-weight:700;flex-shrink:0">▶ 主起因KPI：受注率 ◎ ／ 有効商談 ○ ／ 単価 ○</div></div></div>
+  </div>
+  <div class="div"></div>
+  <div class="fcol f1">
+    <div class="sec">その他のAI活用（業務Skill化・フルスタック型人材へのシフト）</div>
+    <div class="g3 f1">
+      <div class="fcol" style="background:#F3F2EC;border-radius:5px;padding:11px 13px"><div style="font-size:10px;font-weight:700;color:#0C447C;margin-bottom:5px">マーケティングAI化</div><div class="li">リサーチ・競合分析の自動化</div><div class="li">コンテンツドラフト生成・品質チェック</div><div class="li">SNS・メールのA/Bテスト最適化</div></div>
+      <div class="fcol" style="background:#F3F2EC;border-radius:5px;padding:11px 13px"><div style="font-size:10px;font-weight:700;color:#0C447C;margin-bottom:5px">コンテンツ・提案品質向上</div><div class="li">提案書・デッキのAIレビューフロー整備</div><div class="li">クライアント業界知識をRAGで補強</div><div class="li">コンテンツ品質の標準化と量産化</div></div>
+      <div class="fcol" style="background:#F3F2EC;border-radius:5px;padding:11px 13px"><div style="font-size:10px;font-weight:700;color:#0C447C;margin-bottom:5px">フルスタック型人材育成</div><div class="li">各機能のSKILL化（Cowork連動）</div><div class="li">エージェント操作力 = 戦力1.5倍の実現</div><div class="li">AI活用の社内インセンティブ設計</div></div>
+    </div>
+  </div>
+</div>
+<div class="page-num">7 / 8</div>
+</div>
+
+<!-- ══ P9: KPI Matrix ══ -->
+<div class="slide">
+<p class="meta">統合ビュー — 戦略×KPI起因マトリクス ＋ 実行ロードマップ</p>
+<p class="ptitle">戦略 × KPI 起因マトリクス ＋ 実行ロードマップ</p>
+<p class="psub">どの戦略施策がどのKPIを動かすかの連動マップと、来期の実行タイミング</p>
+<div class="body">
+  <div class="g23 f1">
+    <div class="fcol">
+      <div class="sec">起因マトリクス</div>
+      <div style="font-size:8.5px;color:#999;margin-bottom:6px;display:flex;gap:14px;align-items:center;flex-shrink:0"><span><span class="dh"></span> 強く起因</span><span><span class="dm"></span> 中程度</span><span><span class="dn"></span> 間接的</span></div>
+      <table class="km">
+        <thead><tr><th style="width:54%;text-align:left">戦略・施策</th><th>有効商談</th><th>受注率</th><th>単価・LTV</th></tr></thead>
+        <tbody>
+          <tr class="cat"><td colspan="4">組織・Ops</td></tr>
+          <tr><td>Ops — 提案支援（フレーム・ケース整備）</td><td><span class="dh"></span></td><td><span class="dh"></span></td><td><span class="dm"></span></td></tr>
+          <tr><td>Ops — テックスタック（DB・可視化）</td><td><span class="dm"></span></td><td><span class="dm"></span></td><td><span class="dm"></span></td></tr>
+          <tr><td>Ops — イネーブルメント（コーチング・型化）</td><td><span class="dm"></span></td><td><span class="dh"></span></td><td><span class="dn"></span></td></tr>
+          <tr class="cat"><td colspan="4">パイプライン / 商談ソース</td></tr>
+          <tr><td>IS Inside Source（ABM・失注Recycle・休眠掘起）</td><td><span class="dh"></span></td><td><span class="dh"></span></td><td><span class="dm"></span></td></tr>
+          <tr><td>アカウントセールス（既存深耕・アップセル）</td><td><span class="dm"></span></td><td><span class="dm"></span></td><td><span class="dh"></span></td></tr>
+          <tr><td>アライアンス（パートナー経由案件）</td><td><span class="dm"></span></td><td><span class="dn"></span></td><td><span class="dh"></span></td></tr>
+          <tr class="cat"><td colspan="4">ビジネス</td></tr>
+          <tr><td>インダストリー戦略（6インダストリー・業界型化）</td><td><span class="dh"></span></td><td><span class="dm"></span></td><td><span class="dm"></span></td></tr>
+          <tr><td>新ビジネスモデル（年帯・常駐・LTV拡張）</td><td><span class="dn"></span></td><td><span class="dn"></span></td><td><span class="dh"></span></td></tr>
+          <tr class="cat"><td colspan="4">マーケティング</td></tr>
+          <tr><td>お問い合わせ最大化・インバウンド強化</td><td><span class="dh"></span></td><td><span class="dn"></span></td><td><span class="dn"></span></td></tr>
+          <tr><td>インダストリー特化コンテンツ・指名想起</td><td><span class="dh"></span></td><td><span class="dm"></span></td><td><span class="dn"></span></td></tr>
+          <tr class="cat"><td colspan="4">AI基盤</td></tr>
+          <tr><td>GTMエンジン（ICP精度・モーション支援）</td><td><span class="dh"></span></td><td><span class="dm"></span></td><td><span class="dm"></span></td></tr>
+          <tr><td>Sales AIエージェント（勝ちパターン・提案レビュー）</td><td><span class="dm"></span></td><td><span class="dh"></span></td><td><span class="dm"></span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="fcol">
+      <div class="sec">優先度 × 実行タイミング</div>
+      <div class="rm bg-p f1" style="margin-bottom:7px">
+        <div style="font-size:10.5px;font-weight:700;color:#534AB7;margin-bottom:6px">HIGH PRIORITY — 9月キックオフ〜Q1</div>
+        <div class="li" style="color:#3C3489">6インダストリーの優先順位・方針の確認と宣言</div>
+        <div class="li" style="color:#3C3489">Sales Ops チャーター策定・担当アサイン</div>
+        <div class="li" style="color:#3C3489">採用ペルソナの再定義（3タイプ）</div>
+        <div class="li" style="color:#3C3489">3チャネルの商談目標比率の設定</div>
+        <div class="li" style="color:#3C3489">AIエージェント化 PoC（既存業務1〜2本）</div>
+        <div class="li" style="color:#3C3489">KPIダッシュボード v1 リリース</div>
+      </div>
+      <div class="rm bg-t f1" style="margin-bottom:7px">
+        <div style="font-size:10.5px;font-weight:700;color:#0F6E56;margin-bottom:6px">MID — Q2〜Q3</div>
+        <div class="li" style="color:#085041">アライアンス先の選定と契約締結</div>
+        <div class="li" style="color:#085041">新ビジネスモデル（年帯/常駐）試験導入</div>
+        <div class="li" style="color:#085041">インダストリー向けコンテンツ本格始動</div>
+        <div class="li" style="color:#085041">GTMエンジン v1 稼働</div>
+        <div class="li" style="color:#085041">イネーブルメント定例（ロールプレイ）開始</div>
+        <div class="li" style="color:#085041">Inside Source施策の優先順位確定・実行</div>
+      </div>
+      <div class="rm bg-g f1">
+        <div style="font-size:10.5px;font-weight:700;color:#888;margin-bottom:6px">LONG — Q4〜来期検討</div>
+        <div class="li">Pod型組織への本格移行</div>
+        <div class="li">Sales AIエージェントとOpsのフル統合</div>
+        <div class="li">成果報酬モデルの拡大</div>
+        <div class="li">フルスタック型人材育成プログラム整備</div>
+        <div class="li">2nd インダストリーへの展開</div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="page-num">8 / 8</div>
+</div>
+
+</div>
+</body>
+</html>
